@@ -1,0 +1,5 @@
+{
+  "name": "CardioLog AI",
+  "description": "Tu diario de tensión arterial privado. Registra tus mediciones, visualiza tendencias y accede a una guía de salud completa por colectivos. Sincronización segura con tu Google Drive.",
+  "requestFramePermissions": []
+}

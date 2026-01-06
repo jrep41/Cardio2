@@ -1,0 +1,97 @@
+
+<div class="min-h-screen bg-slate-50 text-slate-900 pb-20">
+  
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-10 px-4 py-4 flex justify-between items-center shadow-sm">
+    <div class="flex items-center space-x-2">
+      <div (click)="navigate('dashboard')" class="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center text-white cursor-pointer shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+        </svg>
+      </div>
+      <div>
+          <h1 class="font-bold text-sm text-slate-800 leading-none">CardioLog</h1>
+          <p class="text-[9px] text-slate-400 uppercase tracking-tighter mt-1">Diario Privado Local</p>
+      </div>
+    </div>
+    
+    <button (click)="handleProfileClick()" class="w-8 h-8 rounded-full border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-transform active:scale-95 bg-slate-50 flex items-center justify-center text-slate-400">
+       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+         <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+       </svg>
+    </button>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-md mx-auto p-4">
+    @switch (currentView()) {
+      @case ('dashboard') {
+        <app-dashboard></app-dashboard>
+      }
+      @case ('history') {
+        <app-history (onEdit)="startEdit($event)"></app-history>
+      }
+      @case ('add') {
+        <app-add-reading [readingToEdit]="readingToEdit()" (onSaved)="navigate('history')"></app-add-reading>
+      }
+      @case ('guide') {
+        <app-guide></app-guide>
+      }
+      @case ('settings') {
+        <app-settings></app-settings>
+      }
+    }
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-4 py-3 pb-6 shadow-lg z-20">
+    <div class="max-w-md mx-auto flex justify-between items-center">
+      
+      <button 
+        (click)="navigate('dashboard')"
+        [class.text-teal-600]="currentView() === 'dashboard'"
+        [class.text-slate-400]="currentView() !== 'dashboard'"
+        class="flex flex-col items-center space-y-1 w-16"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span class="text-[9px] font-bold">Inicio</span>
+      </button>
+
+      <button 
+        (click)="navigate('history')"
+        [class.text-teal-600]="currentView() === 'history'"
+        [class.text-slate-400]="currentView() !== 'history'"
+        class="flex flex-col items-center space-y-1 w-16"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[9px] font-bold">Historial</span>
+      </button>
+
+      <button 
+        (click)="navigate('add')"
+        class="bg-teal-600 text-white rounded-full p-4 -mt-8 shadow-lg shadow-teal-600/30 active:scale-90 transition-all"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+      </button>
+
+      <button 
+        (click)="navigate('guide')"
+        [class.text-teal-600]="currentView() === 'guide'"
+        [class.text-slate-400]="currentView() !== 'guide'"
+        class="flex flex-col items-center space-y-1 w-16"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.084.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.084.477-4.5 1.253" />
+        </svg>
+        <span class="text-[9px] font-bold">Guía</span>
+      </button>
+
+    </div>
+  </nav>
+</div>
